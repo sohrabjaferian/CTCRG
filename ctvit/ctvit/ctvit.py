@@ -9,6 +9,9 @@ from torch import nn, einsum
 from torch.autograd import grad as torch_grad
 from torchvision import transforms as T, utils
 
+from torchvision.models import vgg16, VGG16_Weights
+import torch.nn as nn
+
 
 import torchvision
 
@@ -323,7 +326,8 @@ class CTViT(nn.Module):
         if exists(vgg):
             self.vgg = vgg
         else:
-            self.vgg = torchvision.models.vgg16(pretrained = True)
+            weights = VGG16_Weights.DEFAULT
+            self.vgg = vgg16(weights=weights)
             self.vgg.classifier = nn.Sequential(*self.vgg.classifier[:-2])
 
         # gan related losses

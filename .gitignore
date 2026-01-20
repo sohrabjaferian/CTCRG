@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+
+# Data
+*.nii
+*.nii.gz
+*.npz
+*.h5
+*.csv
+data/
+dataset/
+datasets/
+
+# Models
+*.pt
+*.pth
+*.ckpt
+
+# Logs / outputs
+logs/
+outputs/
+*.out
+*.err
+
+# Envs
+.env
+.venv
+conda-env/
+
